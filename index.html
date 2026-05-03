@@ -6,765 +6,228 @@
 <title>CreatorHive</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: #FFFDF9;
-  color: #2C1A0E;
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#FFFDF9;color:#2C1A0E;}
+:root{
+  --white:#FFFDF9;--cream:#F7F0E6;--cream2:#EFE5D5;--cream3:#E5D8C4;
+  --brown-dark:#5C2D0A;--brown:#7C4A1E;--brown-mid:#A0622E;
+  --brown-light:#C4956A;--brown-pale:#E8D5BE;
+  --text:#2C1A0E;--text-mid:#6B4226;--text-muted:#9A7A60;
+  --border:#DEC9AE;--card:#FFFFFF;
+  --shadow:0 2px 12px rgba(92,45,10,0.08);
+  --shadow-lg:0 8px 32px rgba(92,45,10,0.12);
+  --green:#3D7A2C;
 }
-
-/* COLORS */
-:root {
-  --white: #FFFDF9;
-  --cream: #F7F0E6;
-  --cream2: #EFE5D5;
-  --cream3: #E5D8C4;
-  --brown-dark: #5C2D0A;
-  --brown: #7C4A1E;
-  --brown-mid: #A0622E;
-  --brown-light: #C4956A;
-  --brown-pale: #E8D5BE;
-  --text: #2C1A0E;
-  --text-mid: #6B4226;
-  --text-muted: #9A7A60;
-  --border: #DEC9AE;
-  --card: #FFFFFF;
-  --shadow: 0 2px 12px rgba(92,45,10,0.08);
-  --shadow-lg: 0 8px 32px rgba(92,45,10,0.12);
-  --green: #3D7A2C;
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-thumb { background: var(--brown-light); border-radius: 4px; }
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--brown-light);border-radius:4px;}
 
 /* ======== AUTH ======== */
-#auth-screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--cream);
-  padding: 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-.auth-deco {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.auth-deco-1 {
-  width: 500px; height: 500px;
-  top: -200px; right: -150px;
-  background: radial-gradient(circle, rgba(196,149,106,0.2) 0%, transparent 70%);
-}
-.auth-deco-2 {
-  width: 350px; height: 350px;
-  bottom: -120px; left: -100px;
-  background: radial-gradient(circle, rgba(124,74,30,0.12) 0%, transparent 70%);
-}
-.auth-card {
-  position: relative;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 24px;
-  padding: 2.2rem;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: var(--shadow-lg);
-  animation: slideUp 0.4s ease;
-}
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.auth-logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--brown);
-  text-align: center;
-  margin-bottom: 0.25rem;
-}
-.auth-tagline {
-  text-align: center;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 1.8rem;
-}
-.tab-row {
-  display: flex;
-  background: var(--cream2);
-  border-radius: 12px;
-  padding: 3px;
-  margin-bottom: 1.6rem;
-}
-.tab-btn {
-  flex: 1;
-  padding: 0.55rem;
-  border: none;
-  border-radius: 10px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: transparent;
-  color: var(--text-muted);
-}
-.tab-btn.active {
-  background: var(--brown);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(124,74,30,0.3);
-}
-.role-switch {
-  display: flex;
-  background: var(--cream2);
-  border-radius: 10px;
-  padding: 3px;
-  margin-bottom: 1.2rem;
-}
-.role-btn {
-  flex: 1;
-  padding: 0.45rem;
-  border: none;
-  border-radius: 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: transparent;
-  color: var(--text-muted);
-}
-.role-btn.active {
-  background: var(--brown-light);
-  color: #fff;
-}
-.field { margin-bottom: 1rem; }
-.field label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 0.35rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.field input {
-  width: 100%;
-  padding: 0.7rem 1rem;
-  background: var(--cream);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.88rem;
-  outline: none;
-  transition: border-color 0.2s, background 0.2s;
-}
-.field input:focus {
-  border-color: var(--brown);
-  background: #fff;
-}
-.field input::placeholder { color: var(--text-muted); }
-.btn-submit {
-  width: 100%;
-  padding: 0.78rem;
-  border-radius: 10px;
-  background: var(--brown);
-  color: #fff;
-  border: none;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 0.4rem;
-}
-.btn-submit:hover {
-  background: var(--brown-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(92,45,10,0.25);
-}
-.err-box {
-  background: #FEF2F2;
-  border: 1.5px solid #FCA5A5;
-  border-radius: 8px;
-  padding: 0.55rem 0.85rem;
-  font-size: 0.76rem;
-  color: #B91C1C;
-  margin-bottom: 0.9rem;
-  display: none;
-}
-.err-box.show { display: block; }
-.switch-link {
-  text-align: center;
-  margin-top: 1rem;
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-.switch-link a {
-  color: var(--brown);
-  cursor: pointer;
-  font-weight: 600;
-  text-decoration: underline;
-}
+#auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--cream);padding:1.5rem;position:relative;overflow:hidden;}
+.auth-deco{position:absolute;border-radius:50%;pointer-events:none;}
+.ad1{width:500px;height:500px;top:-200px;right:-150px;background:radial-gradient(circle,rgba(196,149,106,0.2) 0%,transparent 70%);}
+.ad2{width:350px;height:350px;bottom:-120px;left:-100px;background:radial-gradient(circle,rgba(124,74,30,0.12) 0%,transparent 70%);}
+.auth-card{position:relative;background:var(--card);border:1.5px solid var(--border);border-radius:24px;padding:2.2rem;width:100%;max-width:420px;box-shadow:var(--shadow-lg);animation:slideUp 0.4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.auth-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--brown);text-align:center;margin-bottom:0.25rem;}
+.auth-tagline{text-align:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:1.8rem;}
+.tab-row{display:flex;background:var(--cream2);border-radius:12px;padding:3px;margin-bottom:1.6rem;}
+.tab-btn{flex:1;padding:0.55rem;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--text-muted);}
+.tab-btn.active{background:var(--brown);color:#fff;box-shadow:0 2px 8px rgba(124,74,30,0.3);}
+.role-switch{display:flex;background:var(--cream2);border-radius:10px;padding:3px;margin-bottom:1.2rem;}
+.role-btn{flex:1;padding:0.45rem;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--text-muted);}
+.role-btn.active{background:var(--brown-light);color:#fff;}
+.field{margin-bottom:1rem;}
+.field label{display:block;font-size:0.75rem;font-weight:600;color:var(--text-muted);margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.05em;}
+.field input,.field select,.field textarea{width:100%;padding:0.7rem 1rem;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.2s,background 0.2s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown);background:#fff;}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-muted);}
+.field select option{background:#fff;}
+.field textarea{resize:none;height:70px;}
+.btn-submit{width:100%;padding:0.78rem;border-radius:10px;background:var(--brown);color:#fff;border:none;font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:0.4rem;}
+.btn-submit:hover{background:var(--brown-dark);transform:translateY(-1px);}
+.err-box{background:#FEF2F2;border:1.5px solid #FCA5A5;border-radius:8px;padding:0.55rem 0.85rem;font-size:0.76rem;color:#B91C1C;margin-bottom:0.9rem;display:none;}
+.err-box.show{display:block;}
+.switch-link{text-align:center;margin-top:1rem;font-size:0.76rem;color:var(--text-muted);}
+.switch-link a{color:var(--brown);cursor:pointer;font-weight:600;text-decoration:underline;}
 
 /* ======== NAV ======== */
-#app { display: none; }
-nav {
-  position: fixed;
-  top: 0; width: 100%; z-index: 999;
-  background: rgba(255,253,249,0.96);
-  backdrop-filter: blur(12px);
-  border-bottom: 1.5px solid var(--border);
-  height: 58px;
-  display: flex;
-  align-items: center;
-  padding: 0 5%;
-  justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(92,45,10,0.06);
-}
-.nav-logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--brown);
-  cursor: pointer;
-}
-.nav-center { display: flex; gap: 4px; }
-.nav-link {
-  padding: 0.38rem 0.9rem;
-  border-radius: 8px;
-  border: none;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: transparent;
-  color: var(--text-muted);
-}
-.nav-link:hover { color: var(--brown); background: var(--cream); }
-.nav-link.active {
-  background: var(--cream2);
-  color: var(--brown);
-  font-weight: 600;
-}
-.nav-right { display: flex; align-items: center; gap: 0.6rem; }
-.user-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.28rem 0.75rem;
-  border-radius: 100px;
-  background: var(--cream2);
-  border: 1.5px solid var(--border);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-mid);
-}
-.upill-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-}
-.btn-logout {
-  padding: 0.32rem 0.8rem;
-  border-radius: 7px;
-  border: 1.5px solid var(--border);
-  background: transparent;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.btn-logout:hover { color: #B91C1C; border-color: #FCA5A5; }
+#app{display:none;}
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(255,253,249,0.96);backdrop-filter:blur(12px);border-bottom:1.5px solid var(--border);height:58px;display:flex;align-items:center;padding:0 5%;justify-content:space-between;box-shadow:0 2px 8px rgba(92,45,10,0.06);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--brown);cursor:pointer;}
+.nav-center{display:flex;gap:4px;}
+.nav-link{padding:0.38rem 0.85rem;border-radius:8px;border:none;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:500;cursor:pointer;transition:all 0.2s;background:transparent;color:var(--text-muted);}
+.nav-link:hover{color:var(--brown);background:var(--cream);}
+.nav-link.active{background:var(--cream2);color:var(--brown);font-weight:600;}
+.nav-right{display:flex;align-items:center;gap:0.6rem;}
+.user-pill{display:flex;align-items:center;gap:0.4rem;padding:0.28rem 0.75rem;border-radius:100px;background:var(--cream2);border:1.5px solid var(--border);font-size:0.75rem;font-weight:600;color:var(--text-mid);}
+.upill-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+.btn-logout{padding:0.32rem 0.8rem;border-radius:7px;border:1.5px solid var(--border);background:transparent;font-family:'Inter',sans-serif;font-size:0.75rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;}
+.btn-logout:hover{color:#B91C1C;border-color:#FCA5A5;}
 
 /* ======== PAGES ======== */
-.page { display: none; padding-top: 58px; min-height: 100vh; }
-.page.active { display: block; }
+.page{display:none;padding-top:58px;min-height:100vh;}
+.page.active{display:block;}
 
 /* ======== HOME ======== */
-.home-hero {
-  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
-  padding: 50px 5% 40px;
-  text-align: center;
-}
-.home-hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.7rem;
-  line-height: 1.15;
-}
-.home-hero h1 em {
-  font-style: italic;
-  color: var(--brown);
-}
-.home-hero p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  max-width: 420px;
-  margin: 0 auto 1.8rem;
-  line-height: 1.8;
-}
-.search-bar {
-  display: flex;
-  gap: 0.5rem;
-  max-width: 480px;
-  margin: 0 auto 1.6rem;
-}
-.search-inp {
-  flex: 1;
-  padding: 0.72rem 1.1rem;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.88rem;
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.2s;
-  box-shadow: var(--shadow);
-}
-.search-inp:focus { border-color: var(--brown); }
-.search-inp::placeholder { color: var(--text-muted); }
-.btn-go {
-  padding: 0.72rem 1.4rem;
-  border-radius: 12px;
-  background: var(--brown);
-  color: #fff;
-  border: none;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.86rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.btn-go:hover { background: var(--brown-dark); transform: translateY(-1px); }
-.cats {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-}
-.cat {
-  padding: 0.38rem 1rem;
-  border-radius: 100px;
-  border: 1.5px solid var(--border);
-  background: var(--card);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.cat:hover { border-color: var(--brown-light); color: var(--brown); }
-.cat.active { background: var(--brown); color: #fff; border-color: var(--brown); }
-.home-info {
-  display: flex;
-  justify-content: center;
-  gap: 2.5rem;
-  padding: 1.5rem 2rem;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  max-width: 480px;
-  margin: 0 auto;
-  box-shadow: var(--shadow);
-}
-.hinfo h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.5rem;
-  color: var(--brown);
-  margin-bottom: 0.15rem;
-}
-.hinfo p { font-size: 0.73rem; color: var(--text-muted); }
+.home-hero{background:linear-gradient(180deg,var(--cream) 0%,var(--white) 100%);padding:50px 5% 40px;text-align:center;}
+.home-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3.2rem);font-weight:700;color:var(--text);margin-bottom:0.7rem;line-height:1.15;}
+.home-hero h1 em{font-style:italic;color:var(--brown);}
+.home-hero p{font-size:0.92rem;color:var(--text-muted);max-width:420px;margin:0 auto 1.8rem;line-height:1.8;}
+.search-bar{display:flex;gap:0.5rem;max-width:480px;margin:0 auto 1.6rem;}
+.search-inp{flex:1;padding:0.72rem 1.1rem;background:var(--card);border:1.5px solid var(--border);border-radius:12px;font-family:'Inter',sans-serif;font-size:0.88rem;color:var(--text);outline:none;transition:border-color 0.2s;box-shadow:var(--shadow);}
+.search-inp:focus{border-color:var(--brown);}
+.search-inp::placeholder{color:var(--text-muted);}
+.btn-go{padding:0.72rem 1.4rem;border-radius:12px;background:var(--brown);color:#fff;border:none;font-family:'Inter',sans-serif;font-size:0.86rem;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.btn-go:hover{background:var(--brown-dark);transform:translateY(-1px);}
+.cats{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
+.cat{padding:0.38rem 1rem;border-radius:100px;border:1.5px solid var(--border);background:var(--card);font-size:0.78rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;}
+.cat:hover{border-color:var(--brown-light);color:var(--brown);}
+.cat.active{background:var(--brown);color:#fff;border-color:var(--brown);}
+.home-info{display:flex;justify-content:center;gap:2.5rem;padding:1.5rem 2rem;background:var(--card);border:1.5px solid var(--border);border-radius:16px;max-width:480px;margin:0 auto;box-shadow:var(--shadow);}
+.hinfo h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown);margin-bottom:0.15rem;}
+.hinfo p{font-size:0.73rem;color:var(--text-muted);}
 
 /* ======== SEARCH PAGE ======== */
-.search-page { padding: 1.5rem 5%; }
-.sp-top {
-  display: flex;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.sp-inp {
-  flex: 1;
-  min-width: 180px;
-  padding: 0.65rem 1rem;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.86rem;
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.2s;
-  box-shadow: var(--shadow);
-}
-.sp-inp:focus { border-color: var(--brown); }
-.sp-inp::placeholder { color: var(--text-muted); }
-.filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.fpill {
-  padding: 0.35rem 0.85rem;
-  border-radius: 100px;
-  border: 1.5px solid var(--border);
-  background: var(--card);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.fpill:hover { border-color: var(--brown-light); color: var(--brown); }
-.fpill.active { background: var(--brown); color: #fff; border-color: var(--brown); }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-  gap: 1.2rem;
-}
-.ecard {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 1.4rem;
-  transition: all 0.25s;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-}
-.ecard:hover {
-  border-color: var(--brown-light);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-}
-.ecard-top {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-  margin-bottom: 0.85rem;
-}
-.eav {
-  width: 50px; height: 50px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-}
-.ecard-meta { flex: 1; }
-.ename { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.1rem; }
-.eloc { font-size: 0.72rem; color: var(--text-muted); }
-.erating { text-align: right; }
-.stars-row { color: #D97706; font-size: 0.8rem; line-height: 1; margin-bottom: 0.1rem; }
-.rnum { font-size: 0.85rem; font-weight: 700; color: var(--text); }
-.rcount { font-size: 0.68rem; color: var(--text-muted); }
-.ebio {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 0.85rem;
-}
-.etags { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-bottom: 0.85rem; }
-.etag {
-  padding: 0.18rem 0.55rem;
-  border-radius: 6px;
-  font-size: 0.67rem;
-  font-weight: 600;
-  background: var(--cream2);
-  color: var(--brown-mid);
-  border: 1px solid var(--brown-pale);
-}
-.efoot { display: flex; align-items: center; justify-content: space-between; }
-.eprice { font-size: 0.77rem; color: var(--text-muted); }
-.eprice b { font-size: 0.88rem; color: var(--text); font-weight: 700; }
-.avail {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  font-size: 0.67rem;
-  font-weight: 600;
-  padding: 0.16rem 0.5rem;
-  border-radius: 100px;
-  margin-top: 0.28rem;
-}
-.av-yes { background: rgba(61,122,44,0.1); color: var(--green); }
-.av-no { background: rgba(154,122,96,0.1); color: var(--text-muted); }
-.av-dot { width: 5px; height: 5px; border-radius: 50%; }
-.btn-msg {
-  padding: 0.42rem 1.1rem;
-  border-radius: 9px;
-  background: var(--brown);
-  color: #fff;
-  border: none;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.btn-msg:hover { background: var(--brown-dark); }
-.no-res {
-  text-align: center;
-  padding: 3rem 1rem;
-  color: var(--text-muted);
-  grid-column: 1/-1;
-}
-.no-res .nr-em { font-size: 2.5rem; margin-bottom: 0.8rem; }
-.no-res p { font-size: 0.85rem; line-height: 1.7; }
+.search-page{padding:1.5rem 5%;}
+.sp-top{display:flex;gap:0.6rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;}
+.sp-inp{flex:1;min-width:180px;padding:0.65rem 1rem;background:var(--card);border:1.5px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:0.86rem;color:var(--text);outline:none;transition:border-color 0.2s;box-shadow:var(--shadow);}
+.sp-inp:focus{border-color:var(--brown);}
+.sp-inp::placeholder{color:var(--text-muted);}
+.filters{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.fpill{padding:0.35rem 0.85rem;border-radius:100px;border:1.5px solid var(--border);background:var(--card);font-size:0.75rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;}
+.fpill:hover{border-color:var(--brown-light);color:var(--brown);}
+.fpill.active{background:var(--brown);color:#fff;border-color:var(--brown);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1.2rem;}
+.ecard{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:1.4rem;transition:all 0.25s;box-shadow:var(--shadow);cursor:pointer;}
+.ecard:hover{border-color:var(--brown-light);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.ecard-top{display:flex;align-items:flex-start;gap:0.9rem;margin-bottom:0.85rem;}
+.eav{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;color:#fff;flex-shrink:0;}
+.ecard-meta{flex:1;}
+.ename{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:0.1rem;}
+.eloc{font-size:0.72rem;color:var(--text-muted);}
+.erating{text-align:right;}
+.stars-row{color:#D97706;font-size:0.82rem;line-height:1;margin-bottom:0.1rem;}
+.rnum{font-size:0.85rem;font-weight:700;color:var(--text);}
+.rcount{font-size:0.68rem;color:var(--text-muted);}
+.ebio{font-size:0.8rem;color:var(--text-muted);line-height:1.65;margin-bottom:0.85rem;}
+.etags{display:flex;flex-wrap:wrap;gap:0.32rem;margin-bottom:0.85rem;}
+.etag{padding:0.18rem 0.55rem;border-radius:6px;font-size:0.67rem;font-weight:600;background:var(--cream2);color:var(--brown-mid);border:1px solid var(--brown-pale);}
+.efoot{display:flex;align-items:center;justify-content:space-between;}
+.eprice{font-size:0.77rem;color:var(--text-muted);}
+.eprice b{font-size:0.88rem;color:var(--text);font-weight:700;}
+.avail{display:inline-flex;align-items:center;gap:0.28rem;font-size:0.67rem;font-weight:600;padding:0.16rem 0.5rem;border-radius:100px;margin-top:0.28rem;}
+.av-yes{background:rgba(61,122,44,0.1);color:var(--green);}
+.av-no{background:rgba(154,122,96,0.1);color:var(--text-muted);}
+.btn-msg{padding:0.42rem 1.1rem;border-radius:9px;background:var(--brown);color:#fff;border:none;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-msg:hover{background:var(--brown-dark);}
+.empty-state{text-align:center;padding:3.5rem 1rem;grid-column:1/-1;}
+.es-icon{font-size:3rem;margin-bottom:1rem;}
+.es-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:0.5rem;}
+.es-desc{font-size:0.83rem;color:var(--text-muted);line-height:1.7;}
 
-/* ======== CHAT PAGE ======== */
-.chat-wrap {
-  display: flex;
-  height: calc(100vh - 58px);
-  background: var(--white);
-}
-.sidebar {
-  width: 270px;
-  min-width: 270px;
-  background: var(--card);
-  border-right: 1.5px solid var(--border);
-  display: flex;
-  flex-direction: column;
-}
-.sb-head {
-  padding: 1rem 1.1rem;
-  border-bottom: 1px solid var(--border);
-  font-family: 'Playfair Display', serif;
-  font-size: 1rem;
-  color: var(--text);
-  font-weight: 700;
-}
-.sb-search {
-  padding: 0.65rem 1.1rem;
-  border-bottom: 1px solid var(--border);
-}
-.sb-search input {
-  width: 100%;
-  padding: 0.48rem 0.8rem;
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.79rem;
-  color: var(--text);
-  outline: none;
-}
-.sb-search input::placeholder { color: var(--text-muted); }
-.conv-list { flex: 1; overflow-y: auto; }
-.conv-item {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.8rem 1.1rem;
-  cursor: pointer;
-  transition: background 0.15s;
-  border-bottom: 1px solid rgba(222,201,174,0.4);
-}
-.conv-item:hover, .conv-item.active { background: var(--cream); }
-.conv-av {
-  width: 38px; height: 38px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-  position: relative;
-}
-.conv-online {
-  position: absolute;
-  bottom: -1px; right: -1px;
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-  border: 2px solid var(--card);
-}
-.conv-info { flex: 1; min-width: 0; }
-.conv-name { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 0.1rem; }
-.conv-last { font-size: 0.71rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.conv-time { font-size: 0.67rem; color: var(--text-muted); flex-shrink: 0; }
-.sb-empty {
-  padding: 1.5rem;
-  text-align: center;
-  font-size: 0.77rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-.chat-body { flex: 1; display: flex; flex-direction: column; }
-.chat-no-sel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem;
-  background: var(--cream);
-}
-.chat-no-sel .cn-em { font-size: 3rem; margin-bottom: 1rem; }
-.chat-no-sel h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--text); margin-bottom: 0.4rem; }
-.chat-no-sel p { font-size: 0.82rem; line-height: 1.7; }
-.chat-hdr {
-  padding: 0.9rem 1.3rem;
-  border-bottom: 1.5px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  background: var(--card);
-}
-.ch-av {
-  width: 38px; height: 38px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #fff;
-}
-.ch-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
-.ch-status { font-size: 0.71rem; color: var(--green); }
-.ch-rating { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: #D97706; }
-.msgs {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1.2rem 1.3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  background: var(--cream);
-}
-.mrow { display: flex; gap: 0.55rem; align-items: flex-end; }
-.mrow.sent { flex-direction: row-reverse; }
-.mav {
-  width: 27px; height: 27px;
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-}
-.bbl {
-  max-width: 62%;
-  padding: 0.62rem 0.88rem;
-  border-radius: 14px;
-  font-size: 0.83rem;
-  line-height: 1.6;
-}
-.bbl-in {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
-}
-.bbl-out {
-  background: var(--brown);
-  color: #fff;
-  border-bottom-right-radius: 4px;
-}
-.mtime { font-size: 0.63rem; color: var(--text-muted); margin-top: 0.18rem; }
-.mtime.r { text-align: right; }
-.chat-inp-area {
-  padding: 0.85rem 1.3rem;
-  border-top: 1.5px solid var(--border);
-  background: var(--card);
-  display: flex;
-  gap: 0.55rem;
-  align-items: center;
-}
-.chat-inp {
-  flex: 1;
-  padding: 0.62rem 1rem;
-  background: var(--cream);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.chat-inp:focus { border-color: var(--brown); background: #fff; }
-.chat-inp::placeholder { color: var(--text-muted); }
-.send-btn {
-  width: 38px; height: 38px;
-  border-radius: 10px;
-  background: var(--brown);
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-  color: #fff;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-.send-btn:hover { background: var(--brown-dark); }
+/* ======== REVIEWS PAGE ======== */
+.reviews-page{padding:1.5rem 5%;}
+.reviews-header{margin-bottom:1.5rem;}
+.reviews-header h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:0.3rem;}
+.reviews-header p{font-size:0.83rem;color:var(--text-muted);}
+.reviews-filters{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.review-cards{display:flex;flex-direction:column;gap:1rem;}
+.review-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:1.3rem;box-shadow:var(--shadow);}
+.rc-top{display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;}
+.rc-av{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:#fff;flex-shrink:0;}
+.rc-editor-name{font-size:0.9rem;font-weight:700;color:var(--text);}
+.rc-type{font-size:0.7rem;color:var(--text-muted);margin-top:0.1rem;}
+.rc-stars{margin-left:auto;text-align:right;}
+.rc-stars-row{color:#D97706;font-size:0.9rem;}
+.rc-rating-num{font-size:0.75rem;font-weight:700;color:var(--text);}
+.rc-divider{border:none;border-top:1px solid var(--border);margin:0.85rem 0;}
+.rc-review-row{display:flex;flex-direction:column;gap:0.6rem;}
+.single-review{background:var(--cream);border-radius:10px;padding:0.85rem 1rem;}
+.sr-top{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;}
+.sr-client{font-size:0.78rem;font-weight:600;color:var(--text);}
+.sr-stars{color:#D97706;font-size:0.75rem;}
+.sr-date{font-size:0.68rem;color:var(--text-muted);margin-left:auto;}
+.sr-text{font-size:0.78rem;color:var(--text-muted);line-height:1.6;}
+.no-reviews-state{text-align:center;padding:3rem 1rem;}
+.nr-icon{font-size:2.5rem;margin-bottom:0.8rem;}
+.nr-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);margin-bottom:0.4rem;}
+.nr-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.7;}
+
+/* ======== CHAT ======== */
+.chat-wrap{display:flex;height:calc(100vh - 58px);background:var(--white);}
+.sidebar{width:270px;min-width:270px;background:var(--card);border-right:1.5px solid var(--border);display:flex;flex-direction:column;}
+.sb-head{padding:1rem 1.1rem;border-bottom:1px solid var(--border);font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);font-weight:700;}
+.sb-search{padding:0.65rem 1.1rem;border-bottom:1px solid var(--border);}
+.sb-search input{width:100%;padding:0.48rem 0.8rem;background:var(--cream);border:1px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:0.79rem;color:var(--text);outline:none;}
+.sb-search input::placeholder{color:var(--text-muted);}
+.conv-list{flex:1;overflow-y:auto;}
+.conv-item{display:flex;align-items:center;gap:0.7rem;padding:0.8rem 1.1rem;cursor:pointer;transition:background 0.15s;border-bottom:1px solid rgba(222,201,174,0.4);}
+.conv-item:hover,.conv-item.active{background:var(--cream);}
+.conv-av{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;font-weight:800;color:#fff;flex-shrink:0;position:relative;}
+.conv-online{position:absolute;bottom:-1px;right:-1px;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid var(--card);}
+.conv-info{flex:1;min-width:0;}
+.conv-name{font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:0.1rem;}
+.conv-last{font-size:0.71rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.conv-time{font-size:0.67rem;color:var(--text-muted);flex-shrink:0;}
+.sb-empty{padding:1.5rem;text-align:center;font-size:0.77rem;color:var(--text-muted);line-height:1.7;}
+.chat-body{flex:1;display:flex;flex-direction:column;}
+.chat-no-sel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);text-align:center;padding:2rem;background:var(--cream);}
+.chat-no-sel .cn-em{font-size:3rem;margin-bottom:1rem;}
+.chat-no-sel h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:0.4rem;}
+.chat-no-sel p{font-size:0.82rem;line-height:1.7;}
+.chat-hdr{padding:0.9rem 1.3rem;border-bottom:1.5px solid var(--border);display:flex;align-items:center;gap:0.85rem;background:var(--card);}
+.ch-av{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;font-weight:800;color:#fff;}
+.ch-name{font-size:0.9rem;font-weight:700;color:var(--text);}
+.ch-status{font-size:0.71rem;color:var(--green);}
+.msgs{flex:1;overflow-y:auto;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:0.85rem;background:var(--cream);}
+.mrow{display:flex;gap:0.55rem;align-items:flex-end;}
+.mrow.sent{flex-direction:row-reverse;}
+.mav{width:27px;height:27px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:#fff;flex-shrink:0;}
+.bbl{max-width:62%;padding:0.62rem 0.88rem;border-radius:14px;font-size:0.83rem;line-height:1.6;}
+.bbl-in{background:var(--card);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px;}
+.bbl-out{background:var(--brown);color:#fff;border-bottom-right-radius:4px;}
+.mtime{font-size:0.63rem;color:var(--text-muted);margin-top:0.18rem;}
+.mtime.r{text-align:right;}
+.chat-inp-area{padding:0.85rem 1.3rem;border-top:1.5px solid var(--border);background:var(--card);display:flex;gap:0.55rem;align-items:center;}
+.chat-inp{flex:1;padding:0.62rem 1rem;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;transition:border-color 0.2s;}
+.chat-inp:focus{border-color:var(--brown);background:#fff;}
+.chat-inp::placeholder{color:var(--text-muted);}
+.send-btn{width:38px;height:38px;border-radius:10px;background:var(--brown);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.95rem;color:#fff;transition:all 0.2s;flex-shrink:0;}
+.send-btn:hover{background:var(--brown-dark);}
+
+/* ======== RATING MODAL ======== */
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(44,26,14,0.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:2rem;width:100%;max-width:380px;box-shadow:var(--shadow-lg);animation:slideUp 0.3s ease;text-align:center;}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text);margin-bottom:0.4rem;}
+.modal-box .modal-sub{font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem;}
+.stars-select{display:flex;justify-content:center;gap:0.4rem;margin-bottom:1.5rem;}
+.star-btn{font-size:2.2rem;cursor:pointer;color:#DEC9AE;transition:color 0.15s;background:none;border:none;line-height:1;padding:0 0.1rem;}
+.star-btn.lit{color:#D97706;}
+.review-inp{width:100%;padding:0.7rem 1rem;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;resize:none;height:80px;margin-bottom:1rem;transition:border-color 0.2s;}
+.review-inp:focus{border-color:var(--brown);}
+.review-inp::placeholder{color:var(--text-muted);}
+.modal-btns{display:flex;gap:0.6rem;}
+.btn-cancel{flex:1;padding:0.7rem;border-radius:9px;border:1.5px solid var(--border);background:transparent;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all 0.2s;}
+.btn-cancel:hover{border-color:var(--brown);color:var(--brown);}
+.btn-rate-submit{flex:1;padding:0.7rem;border-radius:9px;background:var(--brown);color:#fff;border:none;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-rate-submit:hover{background:var(--brown-dark);}
 
 /* TOAST */
-.toast {
-  position: fixed;
-  bottom: 1.5rem; right: 1.5rem;
-  z-index: 9999;
-  padding: 0.75rem 1.1rem;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1.5px solid var(--brown-light);
-  color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transform: translateY(80px);
-  opacity: 0;
-  transition: all 0.3s;
-  pointer-events: none;
-  box-shadow: var(--shadow-lg);
-}
-.toast.show { transform: translateY(0); opacity: 1; }
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;padding:0.75rem 1.1rem;border-radius:10px;background:var(--card);border:1.5px solid var(--brown-light);color:var(--text);font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:0.5rem;transform:translateY(80px);opacity:0;transition:all 0.3s;pointer-events:none;box-shadow:var(--shadow-lg);}
+.toast.show{transform:translateY(0);opacity:1;}
 
-@keyframes fadeUp { from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);} }
-
-@media(max-width:720px){
-  .sidebar{width:220px;min-width:220px;}
-  .grid{grid-template-columns:1fr;}
-}
-@media(max-width:500px){
-  .sidebar{display:none;}
-  .nav-center{display:none;}
-  .search-bar{flex-direction:column;}
-}
+@media(max-width:720px){.sidebar{width:220px;min-width:220px;}.grid{grid-template-columns:1fr;}}
+@media(max-width:500px){.sidebar{display:none;}.nav-center{display:none;}.search-bar{flex-direction:column;}}
 </style>
 </head>
 <body>
 
-<!-- ======== AUTH ======== -->
+<!-- AUTH -->
 <div id="auth-screen">
-  <div class="auth-deco auth-deco-1"></div>
-  <div class="auth-deco auth-deco-2"></div>
+  <div class="auth-deco ad1"></div>
+  <div class="auth-deco ad2"></div>
   <div class="auth-card">
     <div class="auth-logo">CreatorHive</div>
     <div class="auth-tagline">Where Editors Meet Great Clients 🐝</div>
@@ -772,37 +235,49 @@ nav {
       <button class="tab-btn active" onclick="switchTab('login',this)">Log In</button>
       <button class="tab-btn" onclick="switchTab('signup',this)">Sign Up</button>
     </div>
-
     <div id="f-login">
       <div class="err-box" id="err-login"></div>
       <div class="field"><label>Email</label><input type="email" id="l-em" placeholder="your@email.com"></div>
       <div class="field"><label>Password</label><input type="password" id="l-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
       <button class="btn-submit" onclick="doLogin()">Log In →</button>
-      <div class="switch-link">Don't have an account? <a onclick="switchTab('signup',document.querySelectorAll('.tab-btn')[1])">Sign up free</a></div>
+      <div class="switch-link">No account? <a onclick="switchTab('signup',document.querySelectorAll('.tab-btn')[1])">Sign up free</a></div>
     </div>
-
     <div id="f-signup" style="display:none;">
       <div class="role-switch">
-        <button class="role-btn active" id="r-client" onclick="setRole('client')">👤 Client</button>
-        <button class="role-btn" id="r-editor" onclick="setRole('editor')">🎬 Editor</button>
+        <button class="role-btn active" id="r-client" onclick="setRole('client')">👤 I'm a Client</button>
+        <button class="role-btn" id="r-editor" onclick="setRole('editor')">🎬 I'm an Editor</button>
       </div>
       <div class="err-box" id="err-signup"></div>
       <div class="field"><label>Full Name</label><input type="text" id="s-nm" placeholder="Your full name"></div>
       <div class="field"><label>Email</label><input type="email" id="s-em" placeholder="your@email.com"></div>
-      <div class="field"><label>Password</label><input type="password" id="s-pw" placeholder="Min. 6 characters" onkeydown="if(event.key==='Enter')doSignup()"></div>
+      <div class="field"><label>Password</label><input type="password" id="s-pw" placeholder="Min. 6 characters"></div>
+      <div id="editor-fields" style="display:none;">
+        <div class="field"><label>City / Location</label><input type="text" id="s-loc" placeholder="e.g. Delhi, Mumbai..."></div>
+        <div class="field"><label>Service Type</label>
+          <select id="s-type">
+            <option value="video">🎬 Video Editing</option>
+            <option value="photo">📸 Photo Editing</option>
+            <option value="writing">✍️ Content Writing</option>
+          </select>
+        </div>
+        <div class="field"><label>Bio</label><textarea id="s-bio" placeholder="Tell clients about yourself..."></textarea></div>
+        <div class="field"><label>Starting Price</label><input type="text" id="s-price" placeholder="e.g. ₹500/video"></div>
+        <div class="field"><label>Skills (comma separated)</label><input type="text" id="s-skills" placeholder="e.g. Reels, Color Grading, YouTube"></div>
+      </div>
       <button class="btn-submit" onclick="doSignup()">Create Free Account →</button>
       <div class="switch-link">Already registered? <a onclick="switchTab('login',document.querySelectorAll('.tab-btn')[0])">Log in</a></div>
     </div>
   </div>
 </div>
 
-<!-- ======== APP ======== -->
+<!-- APP -->
 <div id="app">
   <nav>
     <div class="nav-logo" onclick="goTo('home')">CreatorHive</div>
     <div class="nav-center">
       <button class="nav-link active" id="nl-home" onclick="goTo('home')">🏠 Home</button>
       <button class="nav-link" id="nl-search" onclick="goTo('search')">🔍 Find Editors</button>
+      <button class="nav-link" id="nl-reviews" onclick="goTo('reviews')">⭐ Reviews</button>
       <button class="nav-link" id="nl-chat" onclick="goTo('chat')">💬 Messages</button>
     </div>
     <div class="nav-right">
@@ -815,7 +290,7 @@ nav {
   <div id="home" class="page active">
     <div class="home-hero">
       <h1>Find Your Perfect<br><em>Creative Editor</em></h1>
-      <p>Search skilled video editors, photo editors & content writers. Chat directly. No middlemen.</p>
+      <p>Search real editors, photo editors & content writers. Chat directly. No middlemen.</p>
       <div class="search-bar">
         <input class="search-inp" id="home-q" placeholder="Search by skill, name..." onkeydown="if(event.key==='Enter')homeSearch()">
         <button class="btn-go" onclick="homeSearch()">Search →</button>
@@ -827,9 +302,9 @@ nav {
         <div class="cat" onclick="catSearch('writing',this)">✍️ Content Writing</div>
       </div>
       <div class="home-info">
-        <div class="hinfo"><h3>6</h3><p>Sample Editors</p></div>
-        <div class="hinfo"><h3>New</h3><p>Platform</p></div>
-        <div class="hinfo"><h3>Free</h3><p>To Join</p></div>
+        <div class="hinfo"><h3 id="stat-editors">0</h3><p>Editors</p></div>
+        <div class="hinfo"><h3 id="stat-clients">0</h3><p>Clients</p></div>
+        <div class="hinfo"><h3 id="stat-reviews">0</h3><p>Reviews</p></div>
       </div>
     </div>
   </div>
@@ -851,6 +326,24 @@ nav {
     </div>
   </div>
 
+  <!-- REVIEWS PAGE -->
+  <div id="reviews" class="page">
+    <div class="reviews-page">
+      <div class="reviews-header">
+        <h2>⭐ All Reviews</h2>
+        <p>Real reviews from real clients — see what people are saying</p>
+      </div>
+      <div class="reviews-filters">
+        <div class="fpill active" onclick="setReviewFilter('all',this)">All</div>
+        <div class="fpill" onclick="setReviewFilter('top',this)">🏆 Top Rated (4+)</div>
+        <div class="fpill" onclick="setReviewFilter('video',this)">🎬 Video</div>
+        <div class="fpill" onclick="setReviewFilter('photo',this)">📸 Photo</div>
+        <div class="fpill" onclick="setReviewFilter('writing',this)">✍️ Writing</div>
+      </div>
+      <div id="review-cards" class="review-cards"></div>
+    </div>
+  </div>
+
   <!-- CHAT -->
   <div id="chat" class="page">
     <div class="chat-wrap">
@@ -868,81 +361,115 @@ nav {
       </div>
     </div>
   </div>
+</div>
 
-</div><!-- /app -->
+<!-- RATING MODAL -->
+<div class="modal-overlay" id="rate-modal">
+  <div class="modal-box">
+    <div style="font-size:2.5rem;margin-bottom:0.5rem;">⭐</div>
+    <h3>Rate this Editor</h3>
+    <p class="modal-sub" id="rate-editor-name">How was your experience?</p>
+    <div class="stars-select" id="stars-select">
+      <button class="star-btn" onclick="selectStar(1)">★</button>
+      <button class="star-btn" onclick="selectStar(2)">★</button>
+      <button class="star-btn" onclick="selectStar(3)">★</button>
+      <button class="star-btn" onclick="selectStar(4)">★</button>
+      <button class="star-btn" onclick="selectStar(5)">★</button>
+    </div>
+    <textarea class="review-inp" id="review-text" placeholder="Write your review (optional)..."></textarea>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeRateModal()">Cancel</button>
+      <button class="btn-rate-submit" onclick="submitRating()">Submit ⭐</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast">✅ <span id="toast-txt"></span></div>
 
 <script>
-// ======== EDITORS DATA ========
-const EDITORS = [
-  {id:1,name:"Rahul Sharma",loc:"Delhi",type:"video",rating:4.9,reviews:38,bio:"YouTube videos, Reels, cinematic edits & color grading. Fast delivery guaranteed.",skills:["YouTube Editing","Reels","Color Grading","Transitions"],price:"₹500/video",bg:"linear-gradient(135deg,#7C4A1E,#C4956A)",lt:"R",available:true},
-  {id:2,name:"Priya Kapoor",loc:"Mumbai",type:"writing",rating:5.0,reviews:22,bio:"SEO blogs, Instagram captions, video scripts. English & Hindi both available.",skills:["Blog Writing","Captions","Scripts","SEO"],price:"₹200/article",bg:"linear-gradient(135deg,#A0622E,#E8C49A)",lt:"P",available:true},
-  {id:3,name:"Arjun Mehta",loc:"Bangalore",type:"photo",rating:4.8,reviews:51,bio:"Product photos, thumbnail design, background removal. 50+ clients served.",skills:["Thumbnails","Product Photos","Retouching","Background Remove"],price:"₹150/photo",bg:"linear-gradient(135deg,#3D7A2C,#7C4A1E)",lt:"A",available:false},
-  {id:4,name:"Sneha Patel",loc:"Ahmedabad",type:"video",rating:4.7,reviews:17,bio:"Short form content specialist — Reels, Shorts & motion graphics expert.",skills:["Reels","YouTube Shorts","Motion Graphics","Music Sync"],price:"₹300/reel",bg:"linear-gradient(135deg,#C4956A,#7C4A1E)",lt:"S",available:true},
-  {id:5,name:"Vikram Singh",loc:"Jaipur",type:"photo",rating:4.9,reviews:44,bio:"E-commerce product photography editing and color correction specialist.",skills:["Product Photos","Color Correction","Background Remove","E-commerce"],price:"₹100/photo",bg:"linear-gradient(135deg,#5C2D0A,#C4956A)",lt:"V",available:true},
-  {id:6,name:"Ananya Das",loc:"Kolkata",type:"writing",rating:4.8,reviews:29,bio:"Social media content writer. Captions, ad copy & brand storytelling.",skills:["Social Media","Ad Copy","Brand Writing","Captions"],price:"₹150/post",bg:"linear-gradient(135deg,#3D7A2C,#A0622E)",lt:"A",available:false},
-];
-
-let convs = {};
-let activeId = null;
-let curFilter = 'all';
-let curRole = 'client';
-
 // ======== STORAGE ========
-const getUsers = () => JSON.parse(localStorage.getItem('ch_u') || '[]');
-const setUsers = u => localStorage.setItem('ch_u', JSON.stringify(u));
-const getSess = () => JSON.parse(localStorage.getItem('ch_s') || 'null');
-const setSess = u => localStorage.setItem('ch_s', JSON.stringify(u));
-const clearSess = () => localStorage.removeItem('ch_s');
+const getUsers = () => JSON.parse(localStorage.getItem('ch_users') || '[]');
+const setUsers = u => localStorage.setItem('ch_users', JSON.stringify(u));
+const getSess = () => JSON.parse(localStorage.getItem('ch_sess') || 'null');
+const setSess = u => localStorage.setItem('ch_sess', JSON.stringify(u));
+const clearSess = () => localStorage.removeItem('ch_sess');
+const getConvs = () => JSON.parse(localStorage.getItem('ch_convs') || '{}');
+const setConvs = c => localStorage.setItem('ch_convs', JSON.stringify(c));
+const getReviews = () => JSON.parse(localStorage.getItem('ch_reviews') || '[]');
+const setReviews = r => localStorage.setItem('ch_reviews', JSON.stringify(r));
 
-window.onload = () => { const s = getSess(); if(s) showApp(s); };
+let curRole = 'client';
+let curFilter = 'all';
+let curReviewFilter = 'all';
+let activeId = null;
+let selectedStar = 0;
+let ratingEditorId = null;
+
+window.onload = () => { const s = getSess(); if (s) showApp(s); };
 
 // ======== AUTH ========
 function switchTab(tab, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('f-login').style.display = tab==='login' ? 'block' : 'none';
-  document.getElementById('f-signup').style.display = tab==='signup' ? 'block' : 'none';
-  ['err-login','err-signup'].forEach(id => { document.getElementById(id).classList.remove('show'); });
+  document.getElementById('f-login').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('f-signup').style.display = tab === 'signup' ? 'block' : 'none';
+  ['err-login','err-signup'].forEach(id => document.getElementById(id).classList.remove('show'));
 }
+
 function setRole(r) {
   curRole = r;
-  document.getElementById('r-client').classList.toggle('active', r==='client');
-  document.getElementById('r-editor').classList.toggle('active', r==='editor');
+  document.getElementById('r-client').classList.toggle('active', r === 'client');
+  document.getElementById('r-editor').classList.toggle('active', r === 'editor');
+  document.getElementById('editor-fields').style.display = r === 'editor' ? 'block' : 'none';
 }
+
 function showErr(id, msg) {
   const el = document.getElementById(id);
   el.textContent = msg; el.classList.add('show');
 }
+
 function doLogin() {
   const em = document.getElementById('l-em').value.trim();
   const pw = document.getElementById('l-pw').value;
-  if (!em||!pw) { showErr('err-login','Please fill in all fields.'); return; }
-  const user = getUsers().find(u => u.email===em && u.password===pw);
-  if (!user) { showErr('err-login','Incorrect email or password.'); return; }
-  setSess(user); showApp(user); toast('Welcome back, '+user.name.split(' ')[0]+'! 👋');
+  if (!em || !pw) { showErr('err-login', 'Please fill in all fields.'); return; }
+  const user = getUsers().find(u => u.email === em && u.password === pw);
+  if (!user) { showErr('err-login', 'Incorrect email or password.'); return; }
+  setSess(user); showApp(user);
+  toast('Welcome back, ' + user.name.split(' ')[0] + '! 👋');
 }
+
 function doSignup() {
   const nm = document.getElementById('s-nm').value.trim();
   const em = document.getElementById('s-em').value.trim();
   const pw = document.getElementById('s-pw').value;
-  if (!nm||!em||!pw) { showErr('err-signup','Please fill in all fields.'); return; }
-  if (!em.includes('@')) { showErr('err-signup','Enter a valid email address.'); return; }
-  if (pw.length<6) { showErr('err-signup','Password must be at least 6 characters.'); return; }
+  if (!nm || !em || !pw) { showErr('err-signup', 'Please fill in all fields.'); return; }
+  if (!em.includes('@')) { showErr('err-signup', 'Enter a valid email address.'); return; }
+  if (pw.length < 6) { showErr('err-signup', 'Password must be at least 6 characters.'); return; }
   const users = getUsers();
-  if (users.find(u => u.email===em)) { showErr('err-signup','Email already registered. Please log in.'); return; }
-  const u = {name:nm, email:em, password:pw, role:curRole, joined: new Date().toISOString()};
+  if (users.find(u => u.email === em)) { showErr('err-signup', 'Email already registered. Please log in.'); return; }
+  const u = { id: Date.now(), name: nm, email: em, password: pw, role: curRole, joined: new Date().toISOString(), rating: 0, reviews: 0, available: true };
+  if (curRole === 'editor') {
+    const loc = document.getElementById('s-loc').value.trim();
+    const bio = document.getElementById('s-bio').value.trim();
+    const price = document.getElementById('s-price').value.trim();
+    const skills = document.getElementById('s-skills').value.trim();
+    const type = document.getElementById('s-type').value;
+    if (!loc || !bio || !price || !skills) { showErr('err-signup', 'Please fill in all editor details.'); return; }
+    u.loc = loc; u.bio = bio; u.price = price;
+    u.skills = skills.split(',').map(s => s.trim()).filter(Boolean);
+    u.type = type;
+  }
   users.push(u); setUsers(users); setSess(u); showApp(u);
-  toast('Welcome to CreatorHive, '+nm.split(' ')[0]+'! 🎉');
+  toast('Welcome to CreatorHive, ' + nm.split(' ')[0] + '! 🎉');
 }
+
 function showApp(user) {
   document.getElementById('auth-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   document.getElementById('uname').textContent = user.name.split(' ')[0];
-  renderEditors();
-  renderConvList();
+  updateStats(); renderEditors(); renderConvList(); renderReviews();
 }
+
 function logout() {
   clearSess();
   document.getElementById('app').style.display = 'none';
@@ -951,14 +478,24 @@ function logout() {
   toast('Logged out. See you soon! 👋');
 }
 
+// ======== STATS ========
+function updateStats() {
+  const users = getUsers();
+  const reviews = getReviews();
+  document.getElementById('stat-editors').textContent = users.filter(u => u.role === 'editor').length;
+  document.getElementById('stat-clients').textContent = users.filter(u => u.role === 'client').length;
+  document.getElementById('stat-reviews').textContent = reviews.length;
+}
+
 // ======== NAV ========
 function goTo(pg) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(pg).classList.add('active');
   document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
-  const nl = document.getElementById('nl-'+pg);
+  const nl = document.getElementById('nl-' + pg);
   if (nl) nl.classList.add('active');
-  window.scrollTo(0,0);
+  if (pg === 'reviews') renderReviews();
+  window.scrollTo(0, 0);
 }
 
 // ======== HOME ========
@@ -966,7 +503,7 @@ function homeSearch() {
   const q = document.getElementById('home-q').value.trim();
   document.getElementById('sp-q').value = q;
   curFilter = 'all';
-  document.querySelectorAll('.fpill').forEach((p,i) => p.classList.toggle('active', i===0));
+  document.querySelectorAll('.fpill').forEach((p, i) => p.classList.toggle('active', i === 0));
   goTo('search'); renderEditors();
 }
 function catSearch(type, el) {
@@ -974,7 +511,6 @@ function catSearch(type, el) {
   el.classList.add('active');
   curFilter = type;
   document.getElementById('sp-q').value = '';
-  document.querySelectorAll('.fpill').forEach((p,i) => p.classList.toggle('active', i===0));
   goTo('search'); renderEditors();
 }
 
@@ -985,163 +521,342 @@ function setFilter(type, el) {
   el.classList.add('active');
   renderEditors();
 }
-function starsHTML(r) {
+
+function getAvatarBg(name) {
+  const colors = ['linear-gradient(135deg,#7C4A1E,#C4956A)','linear-gradient(135deg,#A0622E,#E8C49A)','linear-gradient(135deg,#3D7A2C,#7C4A1E)','linear-gradient(135deg,#C4956A,#7C4A1E)','linear-gradient(135deg,#5C2D0A,#C4956A)','linear-gradient(135deg,#3D7A2C,#A0622E)'];
+  let h = 0; for (let c of name) h += c.charCodeAt(0);
+  return colors[h % colors.length];
+}
+
+function starsHTML(rating, size) {
+  if (!rating || rating === 0) return `<span style="color:#DEC9AE;font-size:${size||0.82}rem;">★★★★★</span>`;
   let s = '';
-  for(let i=1;i<=5;i++) s += `<span style="opacity:${i<=Math.floor(r)?1:0.3}">★</span>`;
+  for (let i = 1; i <= 5; i++) s += `<span style="opacity:${i <= Math.floor(rating) ? 1 : 0.25};font-size:${size||0.82}rem;">★</span>`;
   return s;
 }
+
 function renderEditors() {
-  const q = (document.getElementById('sp-q')||{value:''}).value.toLowerCase();
-  let data = [...EDITORS];
-  if (curFilter==='top') data = data.filter(e => e.rating>=4.8);
-  else if (curFilter!=='all') data = data.filter(e => e.type===curFilter);
-  if (q) data = data.filter(e =>
+  const q = (document.getElementById('sp-q') || {value:''}).value.toLowerCase();
+  const users = getUsers();
+  let editors = users.filter(u => u.role === 'editor');
+  if (curFilter === 'top') editors = editors.filter(e => e.rating >= 4);
+  else if (curFilter !== 'all') editors = editors.filter(e => e.type === curFilter);
+  if (q) editors = editors.filter(e =>
     e.name.toLowerCase().includes(q) ||
-    e.skills.some(s => s.toLowerCase().includes(q)) ||
-    e.loc.toLowerCase().includes(q) ||
-    e.bio.toLowerCase().includes(q)
+    (e.skills || []).some(s => s.toLowerCase().includes(q)) ||
+    (e.loc || '').toLowerCase().includes(q) ||
+    (e.bio || '').toLowerCase().includes(q)
   );
+  const sess = getSess();
   const grid = document.getElementById('editors-grid');
   if (!grid) return;
-  if (!data.length) {
-    grid.innerHTML = `<div class="no-res"><div class="nr-em">🔍</div><p>No editors found.<br>Try a different search or filter.</p></div>`;
+  if (!editors.length) {
+    const allEd = getUsers().filter(u => u.role === 'editor');
+    grid.innerHTML = `<div class="empty-state"><div class="es-icon">${allEd.length === 0 ? '🌱' : '🔍'}</div><div class="es-title">${allEd.length === 0 ? 'No Editors Yet' : 'No Results Found'}</div><p class="es-desc">${allEd.length === 0 ? 'CreatorHive just launched!<br>Be the first editor to sign up and get listed here.' : 'Try a different search or filter.'}</p></div>`;
     return;
   }
-  grid.innerHTML = data.map(e => `
+  grid.innerHTML = editors.map(e => `
     <div class="ecard" onclick="startChat(${e.id})">
       <div class="ecard-top">
-        <div class="eav" style="background:${e.bg}">${e.lt}</div>
+        <div class="eav" style="background:${getAvatarBg(e.name)}">${e.name.charAt(0).toUpperCase()}</div>
         <div class="ecard-meta">
           <div class="ename">${e.name}</div>
-          <div class="eloc">📍 ${e.loc}</div>
+          <div class="eloc">📍 ${e.loc || 'India'}</div>
         </div>
         <div class="erating">
           <div class="stars-row">${starsHTML(e.rating)}</div>
-          <div class="rnum">${e.rating}</div>
-          <div class="rcount">${e.reviews} reviews</div>
+          <div class="rnum">${e.rating > 0 ? e.rating.toFixed(1) : 'New'}</div>
+          <div class="rcount">${e.reviews > 0 ? e.reviews + ' reviews' : 'No reviews yet'}</div>
         </div>
       </div>
-      <p class="ebio">${e.bio}</p>
-      <div class="etags">${e.skills.map(s=>`<span class="etag">${s}</span>`).join('')}</div>
+      <p class="ebio">${e.bio || 'Creative editor ready to work!'}</p>
+      <div class="etags">${(e.skills || []).map(s => `<span class="etag">${s}</span>`).join('')}</div>
       <div class="efoot">
         <div>
-          <div class="eprice">From <b>${e.price}</b></div>
-          <div class="avail ${e.available?'av-yes':'av-no'}">
-            <span class="av-dot" style="background:${e.available?'#3D7A2C':'#9A7A60'};width:5px;height:5px;border-radius:50%;"></span>
-            ${e.available?'Available':'Busy'}
+          <div class="eprice">From <b>${e.price || 'Negotiable'}</b></div>
+          <div class="avail ${e.available ? 'av-yes' : 'av-no'}">
+            <span style="width:5px;height:5px;border-radius:50%;background:${e.available ? '#3D7A2C' : '#9A7A60'};display:inline-block;margin-right:3px;"></span>
+            ${e.available ? 'Available' : 'Busy'}
           </div>
         </div>
-        <button class="btn-msg" onclick="event.stopPropagation();startChat(${e.id})">💬 Message</button>
+        ${sess && sess.id !== e.id ? `<button class="btn-msg" onclick="event.stopPropagation();startChat(${e.id})">💬 Message</button>` : `<span style="font-size:0.72rem;color:var(--brown);font-weight:600;">Your Profile</span>`}
       </div>
     </div>
   `).join('');
 }
 
-// ======== CHAT ========
-function startChat(id) {
-  const e = EDITORS.find(x => x.id===id);
-  if (!e) return;
-  if (!convs[id]) {
-    convs[id] = {
-      editor: e,
-      msgs: [{from:'them', text:`Hi! I'm ${e.name}. How can I help you? 😊`, time: now()}]
-    };
+// ======== REVIEWS PAGE ========
+function setReviewFilter(type, el) {
+  curReviewFilter = type;
+  document.querySelectorAll('.reviews-filters .fpill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderReviews();
+}
+
+function renderReviews() {
+  const reviews = getReviews();
+  const users = getUsers();
+  const container = document.getElementById('review-cards');
+  if (!container) return;
+
+  // Group reviews by editor
+  const editorMap = {};
+  reviews.forEach(r => {
+    if (!editorMap[r.editorId]) editorMap[r.editorId] = [];
+    editorMap[r.editorId].push(r);
+  });
+
+  let editorIds = Object.keys(editorMap).map(Number);
+
+  // Filter
+  if (curReviewFilter === 'top') {
+    editorIds = editorIds.filter(id => {
+      const ed = users.find(u => u.id === id);
+      return ed && ed.rating >= 4;
+    });
+  } else if (curReviewFilter !== 'all') {
+    editorIds = editorIds.filter(id => {
+      const ed = users.find(u => u.id === id);
+      return ed && ed.type === curReviewFilter;
+    });
   }
-  activeId = id;
+
+  // Sort by rating (highest first)
+  editorIds.sort((a, b) => {
+    const edA = users.find(u => u.id === a);
+    const edB = users.find(u => u.id === b);
+    return (edB?.rating || 0) - (edA?.rating || 0);
+  });
+
+  if (!editorIds.length) {
+    container.innerHTML = `
+      <div class="no-reviews-state">
+        <div class="nr-icon">💬</div>
+        <div class="nr-title">No Reviews Yet</div>
+        <p class="nr-desc">Reviews will appear here once clients start rating editors.<br>Chat with an editor and leave a review after your project!</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = editorIds.map(editorId => {
+    const editor = users.find(u => u.id === editorId);
+    if (!editor) return '';
+    const edReviews = editorMap[editorId].slice().reverse(); // newest first
+    const typeLabel = editor.type === 'video' ? '🎬 Video Editor' : editor.type === 'photo' ? '📸 Photo Editor' : '✍️ Content Writer';
+
+    return `
+      <div class="review-card">
+        <div class="rc-top">
+          <div class="rc-av" style="background:${getAvatarBg(editor.name)}">${editor.name.charAt(0).toUpperCase()}</div>
+          <div>
+            <div class="rc-editor-name">${editor.name}</div>
+            <div class="rc-type">${typeLabel} · 📍 ${editor.loc || 'India'}</div>
+          </div>
+          <div class="rc-stars">
+            <div class="rc-stars-row">${starsHTML(editor.rating, 1)}</div>
+            <div class="rc-rating-num">${editor.rating > 0 ? editor.rating.toFixed(1) + ' / 5' : 'New'} · ${editor.reviews} ${editor.reviews === 1 ? 'review' : 'reviews'}</div>
+          </div>
+        </div>
+        <hr class="rc-divider">
+        <div class="rc-review-row">
+          ${edReviews.map(r => {
+            const client = users.find(u => u.id === r.clientId);
+            const clientName = client ? client.name : 'Anonymous';
+            return `
+              <div class="single-review">
+                <div class="sr-top">
+                  <span class="sr-client">👤 ${clientName}</span>
+                  <span class="sr-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+                  <span class="sr-date">${r.date}</span>
+                </div>
+                ${r.text ? `<div class="sr-text">"${r.text}"</div>` : '<div class="sr-text" style="opacity:0.5;font-style:italic;">No written review</div>'}
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ======== CHAT ========
+function startChat(editorId) {
+  const users = getUsers();
+  const editor = users.find(u => u.id === editorId);
+  if (!editor) return;
+  const sess = getSess();
+  if (!sess) return;
+  if (sess.id === editorId) { toast("You can't chat with yourself!"); return; }
+  const convs = getConvs();
+  const key = [sess.id, editorId].sort().join('_');
+  if (!convs[key]) {
+    convs[key] = { editorId, clientId: sess.id, msgs: [{ from: 'editor', text: `Hi! I'm ${editor.name}. How can I help you? 😊`, time: now() }] };
+    setConvs(convs);
+  }
+  activeId = key;
   goTo('chat');
   renderConvList();
-  openConv(id);
+  openConv(key);
 }
+
 function renderConvList() {
   const list = document.getElementById('conv-list');
   if (!list) return;
-  const q = (document.getElementById('sb-q')||{value:''}).value.toLowerCase();
-  const cs = Object.values(convs).filter(c => !q || c.editor.name.toLowerCase().includes(q));
-  if (!cs.length) {
-    list.innerHTML = `<div class="sb-empty">No conversations yet.<br>Find an editor and start chatting! 👆</div>`;
-    return;
-  }
-  list.innerHTML = cs.map(c => {
-    const last = c.msgs[c.msgs.length-1];
-    return `<div class="conv-item ${activeId===c.editor.id?'active':''}" onclick="openConv(${c.editor.id})">
-      <div class="conv-av" style="background:${c.editor.bg}">${c.editor.lt}${c.editor.available?'<span class="conv-online"></span>':''}</div>
+  const sess = getSess();
+  if (!sess) return;
+  const convs = getConvs();
+  const users = getUsers();
+  const q = (document.getElementById('sb-q') || {value:''}).value.toLowerCase();
+  const myConvs = Object.entries(convs).filter(([key]) => key.includes(String(sess.id)));
+  if (!myConvs.length) { list.innerHTML = `<div class="sb-empty">No conversations yet.<br>Find an editor and start chatting! 👆</div>`; return; }
+  list.innerHTML = myConvs.filter(([key, c]) => {
+    const otherId = c.editorId === sess.id ? c.clientId : c.editorId;
+    const other = users.find(u => u.id === otherId);
+    return !q || (other && other.name.toLowerCase().includes(q));
+  }).map(([key, c]) => {
+    const otherId = c.editorId === sess.id ? c.clientId : c.editorId;
+    const other = users.find(u => u.id === otherId);
+    if (!other) return '';
+    const last = c.msgs[c.msgs.length - 1];
+    return `<div class="conv-item ${activeId === key ? 'active' : ''}" onclick="openConv('${key}')">
+      <div class="conv-av" style="background:${getAvatarBg(other.name)}">${other.name.charAt(0).toUpperCase()}</div>
       <div class="conv-info">
-        <div class="conv-name">${c.editor.name}</div>
-        <div class="conv-last">${last.text.substring(0,34)}${last.text.length>34?'...':''}</div>
+        <div class="conv-name">${other.name}</div>
+        <div class="conv-last">${last.text.substring(0, 34)}${last.text.length > 34 ? '...' : ''}</div>
       </div>
       <div class="conv-time">${last.time}</div>
     </div>`;
   }).join('');
 }
-function openConv(id) {
-  activeId = id;
-  const c = convs[id];
+
+function openConv(key) {
+  activeId = key;
+  const sess = getSess();
+  const convs = getConvs();
+  const c = convs[key];
   if (!c) return;
-  const e = c.editor;
+  const users = getUsers();
+  const otherId = c.editorId === sess.id ? c.clientId : c.editorId;
+  const other = users.find(u => u.id === otherId);
+  if (!other) return;
   renderConvList();
+  const isClient = sess.role === 'client';
+  const isEditor = other.role === 'editor';
   document.getElementById('chat-body').innerHTML = `
     <div class="chat-hdr">
-      <div class="ch-av" style="background:${e.bg}">${e.lt}</div>
+      <div class="ch-av" style="background:${getAvatarBg(other.name)}">${other.name.charAt(0).toUpperCase()}</div>
       <div>
-        <div class="ch-name">${e.name}</div>
-        <div class="ch-status">${e.available?'● Online':'○ Offline'}</div>
+        <div class="ch-name">${other.name}</div>
+        <div class="ch-status">● Online</div>
       </div>
-      <div class="ch-rating">⭐ ${e.rating} (${e.reviews} reviews)</div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:0.6rem;">
+        <div style="font-size:0.78rem;font-weight:600;color:#D97706;">${other.rating > 0 ? '⭐ ' + other.rating.toFixed(1) + ' (' + other.reviews + ')' : '🌱 New'}</div>
+        ${isClient && isEditor ? `<button onclick="openRateModal(${other.id})" style="padding:0.35rem 0.8rem;border-radius:8px;background:var(--brown);color:#fff;border:none;font-family:'Inter',sans-serif;font-size:0.74rem;font-weight:700;cursor:pointer;white-space:nowrap;">⭐ Rate</button>` : ''}
+      </div>
     </div>
     <div class="msgs" id="msgs"></div>
     <div class="chat-inp-area">
-      <input class="chat-inp" id="cinp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()">
-      <button class="send-btn" onclick="sendMsg()">➤</button>
-    </div>
-  `;
-  renderMsgs();
+      <input class="chat-inp" id="cinp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg('${key}')">
+      <button class="send-btn" onclick="sendMsg('${key}')">➤</button>
+    </div>`;
+  renderMsgs(key);
 }
-function renderMsgs() {
-  const c = convs[activeId];
+
+function renderMsgs(key) {
+  const sess = getSess();
+  const convs = getConvs();
+  const c = convs[key];
   if (!c) return;
   const area = document.getElementById('msgs');
   if (!area) return;
-  const sess = getSess();
-  const myLt = sess ? sess.name.charAt(0).toUpperCase() : 'Y';
-  area.innerHTML = c.msgs.map(m => `
-    <div class="mrow ${m.from==='me'?'sent':''}">
-      <div class="mav" style="background:${m.from==='me'?'linear-gradient(135deg,#7C4A1E,#C4956A)':c.editor.bg}">${m.from==='me'?myLt:c.editor.lt}</div>
+  area.innerHTML = c.msgs.map(m => {
+    const isMe = (m.from === 'client' && c.clientId === sess.id) || (m.from === 'editor' && c.editorId === sess.id);
+    return `<div class="mrow ${isMe ? 'sent' : ''}">
+      <div class="mav" style="background:${isMe ? 'linear-gradient(135deg,#7C4A1E,#C4956A)' : getAvatarBg('x')}">${isMe ? sess.name.charAt(0).toUpperCase() : '?'}</div>
       <div>
-        <div class="bbl ${m.from==='me'?'bbl-out':'bbl-in'}">${m.text}</div>
-        <div class="mtime ${m.from==='me'?'r':''}">${m.time}</div>
+        <div class="bbl ${isMe ? 'bbl-out' : 'bbl-in'}">${m.text}</div>
+        <div class="mtime ${isMe ? 'r' : ''}">${m.time}</div>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
   area.scrollTop = area.scrollHeight;
 }
-function sendMsg() {
+
+function sendMsg(key) {
   const inp = document.getElementById('cinp');
   if (!inp) return;
   const text = inp.value.trim();
   if (!text) return;
-  convs[activeId].msgs.push({from:'me', text, time: now()});
+  const sess = getSess();
+  const convs = getConvs();
+  const c = convs[key];
+  convs[key].msgs.push({ from: c.editorId === sess.id ? 'editor' : 'client', text, time: now() });
+  setConvs(convs);
   inp.value = '';
-  renderMsgs();
+  renderMsgs(key);
   renderConvList();
-  setTimeout(() => {
-    const replies = [
-      "Got it! Tell me more about your project.",
-      "Sure! When do you need it delivered?",
-      "I'm available. Let's discuss the details!",
-      "Thanks for reaching out! Can you share more info?",
-      "Sounds great! What's your budget?",
-      "I can do that! Send me the files and I'll get started. 👍"
-    ];
-    convs[activeId].msgs.push({from:'them', text: replies[Math.floor(Math.random()*replies.length)], time: now()});
-    renderMsgs();
-    renderConvList();
-  }, 1000);
-}
-function now() {
-  return new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
 }
 
-// ======== TOAST ========
+// ======== RATING ========
+function openRateModal(editorId) {
+  const users = getUsers();
+  const editor = users.find(u => u.id === editorId);
+  if (!editor) return;
+  ratingEditorId = editorId;
+  selectedStar = 0;
+  document.getElementById('rate-editor-name').textContent = 'Rate your experience with ' + editor.name;
+  document.getElementById('review-text').value = '';
+  document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('lit'));
+  document.getElementById('rate-modal').classList.add('open');
+}
+
+function closeRateModal() {
+  document.getElementById('rate-modal').classList.remove('open');
+  ratingEditorId = null;
+  selectedStar = 0;
+}
+
+function selectStar(n) {
+  selectedStar = n;
+  document.querySelectorAll('.star-btn').forEach((b, i) => b.classList.toggle('lit', i < n));
+}
+
+function submitRating() {
+  if (!selectedStar) { toast('Please select stars first! ⭐'); return; }
+  if (!ratingEditorId) return;
+  const sess = getSess();
+  const users = getUsers();
+  const idx = users.findIndex(u => u.id === ratingEditorId);
+  if (idx === -1) return;
+
+  // Update editor rating
+  const editor = users[idx];
+  const totalRating = (editor.rating * editor.reviews) + selectedStar;
+  editor.reviews = (editor.reviews || 0) + 1;
+  editor.rating = Math.round((totalRating / editor.reviews) * 10) / 10;
+  users[idx] = editor;
+  setUsers(users);
+
+  // Save review
+  const reviews = getReviews();
+  reviews.push({
+    editorId: ratingEditorId,
+    clientId: sess.id,
+    stars: selectedStar,
+    text: document.getElementById('review-text').value.trim(),
+    date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+  });
+  setReviews(reviews);
+
+  closeRateModal();
+  renderEditors();
+  renderReviews();
+  updateStats();
+  toast('Review submitted! Thank you 🎉');
+}
+
+function now() {
+  return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+}
+
 function toast(msg) {
   const t = document.getElementById('toast');
   document.getElementById('toast-txt').textContent = msg;
